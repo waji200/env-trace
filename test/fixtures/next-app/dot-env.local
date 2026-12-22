@@ -1,0 +1,8 @@
+# Not real keys
+NEXT_PUBLIC_API_URL="https://api.example.com" # the public one
+NEXT_PUBLIC_CDN=https://cdn.example.com
+NEXT_PUBLIC_FLAG=spring
+API_URL=https://internal.example.com
+NEXT_PUBLIC_OPENAI_API_KEY=not-a-real-key
+DATABASE_URL=postgres://localhost/shop
+OLD_THING=1

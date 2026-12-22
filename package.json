@@ -1,0 +1,49 @@
+{
+  "name": "env-trace",
+  "version": "0.1.0",
+  "description": "Where does each environment variable go? Finds the ones that are undefined in the browser, and the secrets that aren't.",
+  "type": "module",
+  "bin": {
+    "env-trace": "src/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "env",
+    "dotenv",
+    "environment-variables",
+    "nextjs",
+    "vite",
+    "secrets",
+    "cli"
+  ],
+  "author": "Wajahat Baig (https://github.com/waji200)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waji200/env-trace.git"
+  },
+  "bugs": "https://github.com/waji200/env-trace/issues",
+  "homepage": "https://github.com/waji200/env-trace#readme",
+  "dependencies": {
+    "@babel/parser": "^7.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

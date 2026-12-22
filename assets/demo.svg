@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="992" height="118" viewBox="0 0 992 118" role="img" aria-label="candle-shop">
+<style>text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:#d7dce5;white-space:pre}.b{font-weight:700;fill:#fff}.d{fill:#8b93a5}.l{opacity:0;animation:i .25s ease-out forwards}@keyframes i{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.k{animation:b 1s steps(1) 3}@keyframes b{50%{opacity:0}}.t{animation:w 1.60s steps(28) .3s both}@keyframes w{from{width:0}}@media(prefers-reduced-motion:reduce){.l,.t,.k{animation:none;opacity:1}}</style>
+<rect x=".5" y=".5" width="991" height="117" rx="12" fill="#11141b" stroke="#2a2f3a"/><path d="M.5 38.5h991" stroke="#232833"/>
+<circle cx="22" cy="20" r="5.5" fill="#3a404d"/>
+<circle cx="40" cy="20" r="5.5" fill="#3a404d"/>
+<circle cx="58" cy="20" r="5.5" fill="#3a404d"/>
+<text x="496.0" y="25" text-anchor="middle" class="d" style="font-size:12.5px">candle-shop</text>
+<clipPath id="c"><rect class="t" x="40.86" y="50" width="240" height="22"/></clipPath>
+<text x="24" y="66" fill="#7ee2a8" style="fill:#7ee2a8">$</text><text x="40.86" y="66" class="b" clip-path="url(#c)" textLength="236.0">npx github:waji200/env-trace</text>
+</svg>
