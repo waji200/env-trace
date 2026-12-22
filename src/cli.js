@@ -44,7 +44,9 @@ function one(v) {
 }
 
 /** @param {string | null} text */
-const sentence = (text) => (text ? `${text[0].toUpperCase()}${text.slice(1)}${text.endsWith('…') ? '' : '.'}` : '')
+function sentence(text) {
+  return text ? `${text[0].toUpperCase()}${text.slice(1)}${text.endsWith('…') ? '' : '.'}` : ''
+}
 
 /** @param {import('./index.js').Report} r @param {boolean} all */
 function overview(r, all) {
