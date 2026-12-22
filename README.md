@@ -48,4 +48,6 @@ shows where it's set, every line that reads it, and whether that line runs on th
 - For Next.js, the results for the [test app](test/fixtures/next-app) were compared with the files a real build with Next.js 16 sends to the browser. In a Vite app, everything in `src` counts as browser code.
 - Variables that you set in your hosting dashboard can't be seen from here, so "not set" means not in a `.env` file.
 
+Found a secret in the browser? [Hire me on Upwork](https://www.upwork.com/freelancers/~01bb8851350d60c242) to move it out.
+
 MIT © Wajahat Baig
