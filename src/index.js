@@ -86,9 +86,9 @@ function problem(kind, read, isPublic, prefixes) {
     return `undefined in the browser, because the name doesn't start with ${prefixes.join(' or ')}`
   }
   if (from !== 'process.env' || name === 'NODE_ENV') return null
-  if (how === 'computed') return 'undefined in the browser. Next.js replaces process.env.NAME while building, and can\'t when the name is only known later'
+  if (how === 'computed') return 'undefined in the browser. Next.js swaps in process.env.NAME while building, and this name isn\'t known yet'
   if (name && !isPublic(name)) return "undefined in the browser, because the name doesn't start with NEXT_PUBLIC_"
-  if (how === 'destructured') return 'undefined in the browser. Next.js only replaces process.env.NAME written out in full, not a destructured one'
+  if (how === 'destructured') return 'undefined in the browser. Next.js only swaps in process.env.NAME written out in full'
   return null
 }
 

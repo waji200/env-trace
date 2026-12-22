@@ -45,6 +45,7 @@ function one(v) {
 
 /** @param {string | null} text */
 function sentence(text) {
+  text = text?.replace(/^undefined in the browser(, because|\.) /, '') ?? null
   return text ? `${text[0].toUpperCase()}${text.slice(1)}${text.endsWith('…') ? '' : '.'}` : ''
 }
 
@@ -54,9 +55,9 @@ function overview(r, all) {
   const out = ['', `  ${bold(r.name)}  ${used.length} variable${used.length === 1 ? '' : 's'}, ${used.filter((v) => v.places.some((p) => p.browser)).length} of them read in the browser`, '']
   const section = (/** @type {(s: string) => string} */ tint, /** @type {string} */ title, /** @type {string[]} */ lines) => { if (lines.length) out.push(`  ${tint(bold(title))}`, '', ...lines, '') }
 
-  section(red, 'Secrets that everyone can read', r.leaks.flatMap((v) => [`  ${red('●')} ${bold(v.name)}  ${dim(v.places[0] ? `${v.places[0].file}:${v.places[0].line}` : v.setIn[0])}`, `    ${r.prefixes.find((p) => v.name.startsWith(p)) ?? 'The config'} puts it in the code your visitors download, and ${v.leak}. Rename it, and make a new key.`]))
+  section(red, 'Secrets that everyone can read', r.leaks.flatMap((v) => [`  ${red('●')} ${bold(v.name)}  ${dim(v.places[0] ? `${v.places[0].file}:${v.places[0].line}` : v.setIn[0])}`, `    ${r.prefixes.find((p) => v.name.startsWith(p)) ?? 'The config'} puts it in the code your visitors download, and ${v.leak}.`, `    Rename it, and make a new key.`]))
   section(red, 'Undefined in the browser', [
-    ...r.broken.flatMap((v) => [...new Map(v.places.filter((p) => p.problem).map((p) => [p.problem, p])).values()].flatMap((p) => [`  ${red('●')} ${bold(v.name)}  ${dim(`${p.file}:${p.line}`)}`, `    ${p.problem}.`])),
+    ...r.broken.flatMap((v) => [...new Map(v.places.filter((p) => p.problem).map((p) => [p.problem, p])).values()].flatMap((p) => [`  ${red('●')} ${bold(v.name)}  ${dim(`${p.file}:${p.line}`)}`, `    ${sentence(p.problem)}`])),
     ...r.unknown.flatMap((p) => [`  ${red('●')} ${bold('process.env[…]')}  ${dim(`${p.file}:${p.line}`)}`, `    ${sentence(p.problem)}`]),
   ])
   section(red, 'Committed to git', r.committed.map((f) => `  ${red('●')} ${bold(f)}  ${dim('holds secrets. Take it out of git and make new keys, because the old ones stay in the history')}`))
